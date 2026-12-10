@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Happy 19th Birthday, Riva! 🎂✨</title>
+
+  <!-- Google Fonts: Fredoka, Quicksand, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <!-- Soft ambient floating background sparkles -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="bg-orb orb-1"></span>
+    <span class="bg-orb orb-2"></span>
+    <span class="bg-orb orb-3"></span>
+    <span class="float-shape s1">✦</span>
+    <span class="float-shape s2">♡</span>
+    <span class="float-shape s3">✿</span>
+    <span class="float-shape s4">✧</span>
+    <span class="float-shape s5">♡</span>
+  </div>
+
+  <!-- Persistent Floating Music Toggle (visible after Screen 0 unlock) -->
+  <button
+    id="music-toggle"
+    class="music-pill hidden"
+    type="button"
+    aria-label="Toggle background music"
+    aria-pressed="false"
+  >
+    <span id="music-icon" aria-hidden="true">🔊</span>
+    <span id="music-label" class="music-label">Music On</span>
+  </button>
+
+  <audio id="bg-audio" src="./Nineteen_Aaytu_Riva.mp3" preload="auto"></audio>
+
+  <main class="app-shell">
+    <!-- SCREEN 0: Private Password Gate -->
+    <section id="screen-0" class="screen active" aria-labelledby="s0-title">
+      <div class="card gate-card">
+        <div class="lock-badge" aria-hidden="true">
+          <div class="lock-shackle"></div>
+          <div class="lock-body">🔐</div>
+        </div>
+        <h1 id="s0-title" class="title">VIP Entry Only 🔒</h1>
+        <p class="subtitle">
+          Classified 19th birthday surprise for Riva. Enter the secret code:
+        </p>
+
+        <form id="gate-form" class="gate-form" novalidate>
+          <input
+            id="secret-input"
+            class="text-input"
+            type="password"
+            inputmode="text"
+            autocomplete="off"
+            placeholder="Secret code..."
+            aria-label="Secret code"
+            required
+          />
+          <button type="submit" class="btn btn-primary btn-full">
+            Unlock Surprise ✨
+          </button>
+        </form>
+
+        <p id="gate-error" class="error-msg hidden" role="alert">
+          Intruder alert! Only Riva gets in.
+        </p>
+      </div>
+    </section>
+
+    <!-- SCREEN 1: Something Special For You (5-Click Escalation) -->
+    <section id="screen-1" class="screen" aria-labelledby="s1-title">
+      <div id="s1-main-view" class="card">
+        <div class="photo-frame">
+          <img src="./assets/panel1.png" alt="Cute cartoon couple laughing together on a couch" />
+        </div>
+        <h2 id="s1-title" class="title title-md">
+          I made something special just for you, Riva… wanna see it?
+        </h2>
+        <div class="choice-arena">
+          <button id="yes-btn" class="btn btn-primary yes-btn" type="button">
+            Yes! 💖
+          </button>
+          <button id="no-btn" class="btn btn-secondary no-btn" type="button">
+            No
+          </button>
+        </div>
+      </div>
+
+      <!-- 5th "No" Click Trap View -->
+      <div id="s1-trap-view" class="card hidden">
+        <div class="photo-frame">
+          <img src="./assets/panel5.png" alt="Cute cartoon couple sharing tea on a porch bench" />
+        </div>
+        <p class="trap-message">
+          You little troublemaker! Too cute to say no on your 19th birthday—you're coming in anyway! 💕
+        </p>
+        <button id="trap-continue-btn" class="btn btn-primary btn-full" type="button">
+          Okay, show me! ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Blow the Candle (with Cute Bears) -->
+    <section id="screen-2" class="screen" aria-labelledby="s2-title">
+      <div class="card">
+        <h2 id="s2-title" class="title title-md">
+          Make a wish &amp; blow the candles! 🎂
+        </h2>
+        <p class="subtitle">Tap the cake or press the button below!</p>
+
+        <div class="cake-stage" id="blow-stage">
+          <!-- Left Bear -->
+          <div class="bear bear-left" aria-hidden="true">
+            <div class="bear-hearts"><span>💗</span><span>💕</span></div>
+            <svg viewBox="0 0 120 130" class="bear-svg">
+              <circle cx="30" cy="30" r="16" fill="#d9a074" />
+              <circle cx="30" cy="30" r="9" fill="#f7c8d0" />
+              <circle cx="90" cy="30" r="16" fill="#d9a074" />
+              <circle cx="90" cy="30" r="9" fill="#f7c8d0" />
+              <ellipse cx="60" cy="100" rx="34" ry="26" fill="#d9a074" />
+              <ellipse cx="60" cy="103" rx="20" ry="16" fill="#f9e4d4" />
+              <circle cx="60" cy="56" r="36" fill="#e5b28a" />
+              <ellipse cx="60" cy="65" rx="15" ry="12" fill="#fff3ea" />
+              <ellipse cx="60" cy="60" rx="5" ry="3.5" fill="#4a2c2a" />
+              <path d="M55 66 Q60 71 65 66" stroke="#4a2c2a" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <circle cx="44" cy="52" r="4.5" fill="#3a211f" />
+              <circle cx="45.5" cy="50.5" r="1.5" fill="#ffffff" />
+              <circle cx="76" cy="52" r="4.5" fill="#3a211f" />
+              <circle cx="77.5" cy="50.5" r="1.5" fill="#ffffff" />
+              <ellipse cx="36" cy="61" rx="6" ry="3.5" fill="#ff9eb5" opacity="0.7" />
+              <ellipse cx="84" cy="61" rx="6" ry="3.5" fill="#ff9eb5" opacity="0.7" />
+              <ellipse class="bear-paw paw-l" cx="30" cy="96" rx="10" ry="12" fill="#e5b28a" />
+              <ellipse class="bear-paw paw-r" cx="90" cy="96" rx="10" ry="12" fill="#e5b28a" />
+            </svg>
+          </div>
+
+          <!-- Interactive Multi-tier 19th Birthday Cake -->
+          <button
+            id="blow-cake-btn"
+            class="cake-interactive"
+            type="button"
+            aria-label="Birthday cake with lit candles. Tap to blow them out."
+          >
+            <div class="candles-row" id="candles-row">
+              <div class="candle">
+                <div class="smoke"></div>
+                <div class="flame"></div>
+              </div>
+              <div class="candle candle-tall">
+                <div class="smoke"></div>
+                <div class="flame"></div>
+                <span class="candle-num">19</span>
+              </div>
+              <div class="candle">
+                <div class="smoke"></div>
+                <div class="flame"></div>
+              </div>
+            </div>
+            <div class="cake-tier tier-top">
+              <div class="frosting-drip"></div>
+            </div>
+            <div class="cake-tier tier-bottom">
+              <div class="frosting-drip"></div>
+              <div class="cake-berries">🍓 🍓 🍓</div>
+            </div>
+            <div class="cake-plate"></div>
+          </button>
+
+          <!-- Right Bear -->
+          <div class="bear bear-right" aria-hidden="true">
+            <div class="bear-hearts"><span>💖</span><span>✨</span></div>
+            <svg viewBox="0 0 120 130" class="bear-svg">
+              <circle cx="30" cy="30" r="16" fill="#f3e5d8" />
+              <circle cx="30" cy="30" r="9" fill="#ffb7c9" />
+              <circle cx="90" cy="30" r="16" fill="#f3e5d8" />
+              <circle cx="90" cy="30" r="9" fill="#ffb7c9" />
+              <ellipse cx="60" cy="100" rx="34" ry="26" fill="#f3e5d8" />
+              <ellipse cx="60" cy="103" rx="20" ry="16" fill="#ffffff" />
+              <circle cx="60" cy="56" r="36" fill="#fff7f0" />
+              <ellipse cx="60" cy="65" rx="15" ry="12" fill="#ffffff" />
+              <ellipse cx="60" cy="60" rx="5" ry="3.5" fill="#4a2c2a" />
+              <path d="M55 66 Q60 71 65 66" stroke="#4a2c2a" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <circle cx="44" cy="52" r="4.5" fill="#3a211f" />
+              <circle cx="45.5" cy="50.5" r="1.5" fill="#ffffff" />
+              <circle cx="76" cy="52" r="4.5" fill="#3a211f" />
+              <circle cx="77.5" cy="50.5" r="1.5" fill="#ffffff" />
+              <ellipse cx="36" cy="61" rx="6" ry="3.5" fill="#ff9eb5" opacity="0.7" />
+              <ellipse cx="84" cy="61" rx="6" ry="3.5" fill="#ff9eb5" opacity="0.7" />
+              <ellipse class="bear-paw paw-l" cx="30" cy="96" rx="10" ry="12" fill="#fff7f0" />
+              <ellipse class="bear-paw paw-r" cx="90" cy="96" rx="10" ry="12" fill="#fff7f0" />
+            </svg>
+          </div>
+        </div>
+
+        <p id="blow-status" class="status-note hidden">
+          Yay! Wish sent up in sparkles! 🎉💕
+        </p>
+
+        <button id="blow-action-btn" class="btn btn-primary btn-full" type="button">
+          💨 Blow Candles
+        </button>
+        <button id="to-screen-3-btn" class="btn btn-primary btn-full hidden" type="button">
+          Next: Cut the Cake →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Interactive Cake Cutting -->
+    <section id="screen-3" class="screen" aria-labelledby="s3-title">
+      <div class="card">
+        <h2 id="s3-title" class="title title-md">Time to Slice the Cake! 🍰</h2>
+        <div class="instruction-pill" id="slice-pill">
+          ⬇️ Swipe straight down across the cake ⬇️
+        </div>
+
+        <div id="slice-zone" class="slice-zone">
+          <div class="slice-cake" id="slice-cake">
+            <!-- Stationary uncut plate layer -->
+            <img
+              src="./assets/cake_clean.png"
+              alt=""
+              class="cake-layer cake-plate-layer"
+              draggable="false"
+              aria-hidden="true"
+            />
+            <!-- Top cake left & right halves -->
+            <img
+              src="./assets/cake_clean.png"
+              alt="Birthday cake left half"
+              class="cake-layer cake-half cake-half-left"
+              draggable="false"
+            />
+            <img
+              src="./assets/cake_clean.png"
+              alt="Birthday cake right half"
+              class="cake-layer cake-half cake-half-right"
+              draggable="false"
+            />
+            <!-- Crumbs burst on cut -->
+            <div class="cake-crumbs" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <!-- Glowing pink slice line drawn during drag (stops above plate) -->
+          <div id="slice-line" class="slice-line" aria-hidden="true"></div>
+          <div id="slice-knife" class="slice-knife" aria-hidden="true">🔪</div>
+        </div>
+
+        <p id="slice-funny-msg" class="funny-msg hidden">
+          Careful, 19 candles is a minor fire hazard 🔥
+        </p>
+
+        <button id="to-screen-4-btn" class="btn btn-primary btn-full hidden" type="button">
+          Continue →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: Type & Make a Wish -->
+    <section id="screen-4" class="screen" aria-labelledby="s4-title">
+      <div class="card">
+        <h2 id="s4-title" class="title title-md">
+          Type Your 19th Birthday Wish ✨
+        </h2>
+
+        <form id="wish-form" class="wish-form">
+          <input
+            id="wish-input"
+            class="text-input"
+            type="text"
+            placeholder="Type your secret wish here..."
+            aria-label="Your 19th birthday wish"
+            required
+          />
+          <button type="submit" class="btn btn-primary btn-full">
+            Send Wish 🚀
+          </button>
+        </form>
+
+        <div id="wish-processing" class="wish-processing hidden">
+          <div class="crystal-orb" aria-hidden="true">
+            <div class="orb-glow"></div>
+            <div class="orb-core">🔮</div>
+          </div>
+          <p class="orb-title">Your wish is processing...</p>
+          <p id="wish-stage-text" class="orb-stage">
+            Connecting to birthday wish servers...
+          </p>
+        </div>
+
+        <button id="to-screen-5-btn" class="btn btn-primary btn-full hidden" type="button">
+          One More Surprise →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: "I Made This For You" (Animated Lyric Video Player) -->
+    <section id="screen-5" class="screen" aria-labelledby="s5-title">
+      <div class="card video-card">
+        <h2 id="s5-title" class="title title-md">I made this for you 🎶</h2>
+
+        <!-- 9:16 Vertical Video Frame -->
+        <div class="video-frame" id="video-frame">
+          <!-- Crossfading panel backgrounds -->
+          <img
+            src="./assets/panel2.png"
+            alt="Riva and partner under a rose arch"
+            class="video-bg-slide active"
+          />
+          <img
+            src="./assets/panel3.png"
+            alt="Riva and partner walking under fairy lights"
+            class="video-bg-slide"
+          />
+          <img
+            src="./assets/panel4.png"
+            alt="Riva and partner celebrating with a birthday cake"
+            class="video-bg-slide"
+          />
+
+          <div class="video-overlay"></div>
+
+          <!-- Floating hearts & sparkles -->
+          <div class="video-particles" aria-hidden="true">
+            <span>💖</span><span>✨</span><span>🌸</span><span>💕</span><span>✦</span>
+          </div>
+
+          <!-- Top badge -->
+          <div class="video-badge">RIVA • TURNING 19</div>
+
+          <!-- Kinetic Lyrics Stage -->
+          <div class="lyrics-stage" aria-live="polite">
+            <p id="lyric-prev" class="lyric-line lyric-prev"></p>
+            <p id="lyric-active" class="lyric-line lyric-active">
+              Press Play to start the birthday song! 🎵
+            </p>
+            <p id="lyric-next" class="lyric-line lyric-next"></p>
+          </div>
+
+          <!-- Dancing Bears + Beat-Pulsing Visualizer -->
+          <div class="video-bottom-fx" aria-hidden="true">
+            <span class="mini-bear bear-bounce-1">🐻</span>
+            <div class="visualizer" id="visualizer">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <span class="mini-bear bear-bounce-2">🐻‍❄️</span>
+          </div>
+        </div>
+
+        <!-- Player Controls -->
+        <div class="player-controls">
+          <button id="play-pause-btn" class="btn btn-primary btn-sm" type="button">
+            ▶ Play
+          </button>
+          <input
+            id="audio-scrubber"
+            class="scrubber"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Song progress"
+          />
+          <span id="time-display" class="time-display">0:00</span>
+        </div>
+
+        <button id="to-screen-6-btn" class="btn btn-primary btn-full" type="button">
+          Read Your Letter →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: Birthday Letter with Photo + Finale -->
+    <section id="screen-6" class="screen" aria-labelledby="s6-title">
+      <div class="card finale-card">
+        <div class="polaroid-wrap">
+          <div class="polaroid">
+            <img src="./assets/panel6.png" alt="Cute cartoon couple making a heart together" />
+            <p class="polaroid-caption">Happy 19th, Riva! 💕</p>
+          </div>
+        </div>
+
+        <article class="letter-card" aria-labelledby="s6-title">
+          <h2 id="s6-title" class="letter-heading">Dear Riva,</h2>
+          <div class="letter-body">
+            <p>
+              Happy 19th Birthday!! Welcome to your official final teen year—which means
+              you still get to blame all your dramatic moments on being a teenager for
+              365 more days. Use that power wisely, drama queen. 👑
+            </p>
+            <p>
+              Every laugh, every silly argument, and every chai-on-the-porch moment with
+              you is my favorite part of life. Honestly, 19 looks ridiculously good on
+              you… and if you keep being this cute, don't be surprised when wedding bells
+              start sneaking into the long-term plan someday. 💍✨
+            </p>
+            <p>
+              Wishing you the brightest, happiest, most magical 19th year ahead—filled
+              with endless smiles, big dreams coming true, and me cheering you on through
+              all of it. Love you always! 💖
+            </p>
+          </div>
+        </article>
+
+        <div class="finale-actions">
+          <button id="blast-confetti-btn" class="btn btn-primary" type="button">
+            🎊 Blast Confetti
+          </button>
+          <button id="replay-btn" class="btn btn-secondary" type="button">
+            ↻ Replay
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
