@@ -1,5 +1,4 @@
 const SECRET_CODE = "RIVA19";
-const WHATSAPP_NUMBER = "917483127027";
 
 const LYRICS = [
   { time: 0, text: "Hey Riva! Something special for you! / Yeah! Are you ready? Let's go!" },
@@ -391,8 +390,9 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(wishText)}`;
+    const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(wishText)}`;
     window.open(whatsappUrl, "_blank", "noopener");
+    wishInput.value = "";
 
     wishForm.classList.add("hidden");
     wishProcessing.classList.remove("hidden");
