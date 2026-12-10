@@ -1,4 +1,5 @@
 const SECRET_CODE = "RIVA19";
+const WHATSAPP_NUMBER = "917483127027";
 
 const LYRICS = [
   { time: 0, text: "Hey Riva! Something special for you! / Yeah! Are you ready? Let's go!" },
@@ -43,8 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const BIRTHDAY_MELODY = [
     [523.25, 0.36], [523.25, 0.24], [587.33, 0.58], [523.25, 0.58], [698.46, 0.58], [659.25, 1.05],
     [523.25, 0.36], [523.25, 0.24], [587.33, 0.58], [523.25, 0.58], [783.99, 0.58], [698.46, 1.05],
-    [523.25, 0.36], [523.25, 0.24], [1046.5, 0.58], [880.0, 0.58],  [698.46, 0.58], [659.25, 0.58], [587.33, 0.95],
-    [932.33, 0.36], [932.33, 0.24], [880.0, 0.58],  [698.46, 0.58], [783.99, 0.58], [698.46, 1.25]
+    [523.25, 0.36], [523.25, 0.24], [1046.5, 0.58], [880.0, 0.58], [698.46, 0.58], [659.25, 0.58], [587.33, 0.95],
+    [932.33, 0.36], [932.33, 0.24], [880.0, 0.58], [698.46, 0.58], [783.99, 0.58], [698.46, 1.25]
   ];
 
   let audioCtx = null;
@@ -62,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
       musicBoxMaster.connect(audioCtx.destination);
     }
     if (audioCtx.state === "suspended") {
-      audioCtx.resume().catch(() => {});
+      audioCtx.resume().catch(() => { });
     }
     return audioCtx;
   }
@@ -384,10 +385,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   wishForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!wishInput.value.trim()) {
+    const wishText = wishInput.value.trim();
+    if (!wishText) {
       wishInput.focus();
       return;
     }
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(wishText)}`;
+    window.open(whatsappUrl, "_blank", "noopener");
 
     wishForm.classList.add("hidden");
     wishProcessing.classList.remove("hidden");
